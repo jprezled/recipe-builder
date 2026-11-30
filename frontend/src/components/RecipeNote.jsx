@@ -10,7 +10,7 @@ import { saveNote } from '../api/recipes'
  * The note is saved explicitly rather than as the cook types. Saving on every
  * keystroke would be one database write per character.
  */
-export default function RecipeNote({ recipeId, note }) {
+export default function RecipeNote({ recipeId, note, onSaved }) {
   const [saved, setSaved] = useState(note || '')
   const [draft, setDraft] = useState(note || '')
   const [isEditing, setIsEditing] = useState(false)
@@ -24,6 +24,9 @@ export default function RecipeNote({ recipeId, note }) {
       await saveNote(recipeId, draft)
       setSaved(draft.trim())
       setIsEditing(false)
+      // The detail page unmounts this box when its panel closes, so it needs
+      // the saved text back or reopening shows the note from page load.
+      if (onSaved) onSaved(draft.trim())
     } catch (failure) {
       // Whatever the backend sent, shown as-is. The wording is fixed in
       // docs/error-shape.md, not here. The editor stays open so the typed
