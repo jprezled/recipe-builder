@@ -181,6 +181,14 @@ class SpoonacularClientTest {
                         "1 teaspoon Himalayan or sea salt, to taste",
                         "100 grams Spaghettini (thin spaghetti)");
 
+        // Their own US and metric conversions of the same amount.
+        SpoonacularRecipeInformation.Measures spaghettini =
+                recipe.extendedIngredients().get(4).measures();
+        assertThat(spaghettini.us().amount()).isEqualTo(3.527);
+        assertThat(spaghettini.us().unitShort()).isEqualTo("oz");
+        assertThat(spaghettini.metric().amount()).isEqualTo(100.0);
+        assertThat(spaghettini.metric().unitShort()).isEqualTo("g");
+
         // The structured steps, not their plain `instructions` HTML string.
         assertThat(recipe.analyzedInstructions()).hasSize(1);
         assertThat(recipe.analyzedInstructions().get(0).steps()).hasSize(7);

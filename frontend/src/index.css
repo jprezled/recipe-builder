@@ -1611,6 +1611,33 @@ a.button {
   font-variant-numeric: tabular-nums;
 }
 
+/* Original / US / Metric: three joined buttons, the chosen one filled. */
+.units-switch {
+  display: inline-flex;
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.units-switch button {
+  padding: 0.25rem 0.8rem;
+  border: none;
+  background: white;
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.units-switch button + button {
+  border-left: 1px solid var(--color-primary);
+}
+
+.units-switch button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: white;
+}
+
 /* A thin single-line rectangle, above the dropdown row rather than one more
    button inside it. white-space: nowrap keeps "Remove from Favorites" on
    one line instead of wrapping into a taller, square-ish button. Half

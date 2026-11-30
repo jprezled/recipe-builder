@@ -180,7 +180,14 @@ public class RecipeService {
                 // RB-291: the number the shopping-list line above was baked
                 // from, kept separately so the servings stepper has something
                 // to multiply.
-                ingredientAmounts.add(new IngredientAmountDto(one.name(), one.amount(), one.unit()));
+                IngredientAmountDto.Measure us = null;
+                IngredientAmountDto.Measure metric = null;
+                if (one.measures() != null) {
+                    us = toMeasure(one.measures().us());
+                    metric = toMeasure(one.measures().metric());
+                }
+                ingredientAmounts.add(new IngredientAmountDto(
+                        one.name(), one.amount(), one.unit(), us, metric));
 
             }
         }
@@ -328,6 +335,14 @@ public class RecipeService {
         }
 
         return null;
+    }
+
+    /** One system's amount in our shape, or null when they sent none. */
+    private static IngredientAmountDto.Measure toMeasure(SpoonacularRecipeInformation.Measure theirs) {
+        if (theirs == null) {
+            return null;
+        }
+        return new IngredientAmountDto.Measure(theirs.amount(), theirs.unitShort());
     }
 
     /** Rounds an amount to two decimal places. */

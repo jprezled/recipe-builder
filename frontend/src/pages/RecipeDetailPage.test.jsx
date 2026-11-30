@@ -858,6 +858,67 @@ describe('RecipeDetailPage', () => {
     expect(await screen.findByText('3 cloves of garlic (minced)')).toBeInTheDocument()
   })
 
+  // ---- Original / US / Metric switch on the Ingredients card ---------------
+
+  const METRIC_RECIPE = {
+    ...RECIPE,
+    ingredients: ['100 grams Spaghettini (thin spaghetti)', '250 ml milk'],
+    ingredientAmounts: [
+      {
+        name: 'spaghettini', amount: 100, unit: 'grams',
+        us: { amount: 3.527, unit: 'oz' }, metric: { amount: 100, unit: 'g' },
+      },
+      {
+        name: 'milk', amount: 250, unit: 'ml',
+        us: { amount: 1.057, unit: 'cups' }, metric: { amount: 250, unit: 'ml' },
+      },
+    ],
+  }
+
+  it('starts on Original, showing the recipe\'s own wording', async () => {
+    getRecipe.mockResolvedValue(METRIC_RECIPE)
+    renderDetail()
+
+    expect(await screen.findByText('250 ml milk')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Original' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('shows every ingredient in US units when US is chosen', async () => {
+    getRecipe.mockResolvedValue(METRIC_RECIPE)
+    const user = userEvent.setup()
+    renderDetail()
+    await screen.findByText('250 ml milk')
+
+    await user.click(screen.getByRole('button', { name: 'US' }))
+
+    expect(screen.getByText('3.53 oz spaghettini')).toBeInTheDocument()
+    expect(screen.getByText('1.06 cups milk')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'US' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('scales the chosen system with the servings', async () => {
+    getRecipe.mockResolvedValue(METRIC_RECIPE)
+    const user = userEvent.setup()
+    renderDetail()
+    await screen.findByText('250 ml milk')
+
+    await user.click(screen.getByRole('button', { name: 'Metric' }))
+    await user.click(screen.getByRole('button', { name: 'More servings' }))
+
+    expect(screen.getByText('200 g spaghettini')).toBeInTheDocument()
+    expect(screen.getByText('500 ml milk')).toBeInTheDocument()
+  })
+
+  it('falls back to the plain amount when a system was not sent', async () => {
+    const user = userEvent.setup()
+    renderDetail()
+    await screen.findByText('3 cloves of garlic (minced)')
+
+    await user.click(screen.getByRole('button', { name: 'US' }))
+
+    expect(screen.getByText('3 cloves garlic')).toBeInTheDocument()
+  })
+
   it('cannot take servings below 1', async () => {
     renderDetail()
     await screen.findByText('3 cloves of garlic (minced)')

@@ -37,6 +37,13 @@ const DIET_LABELS = [
 const MIN_SERVINGS = 1
 const MAX_SERVINGS = 20
 
+/** The Ingredients card's unit switch, in the order the buttons appear. */
+const UNIT_CHOICES = [
+  { value: 'original', label: 'Original' },
+  { value: 'us', label: 'US' },
+  { value: 'metric', label: 'Metric' },
+]
+
 /**
  * RB-291: one ingredient line, scaled to the chosen servings.
  */
@@ -48,6 +55,21 @@ function scaledIngredientLine({ name, amount, unit }, chosenServings, recipeServ
 
   const scaled = Math.round(amount * (chosenServings / recipeServings) * 100) / 100
   return [scaled, unit, name].filter(Boolean).join(' ')
+}
+
+/**
+ * One ingredient's amount in the chosen system, ready for scaledIngredientLine.
+ * Falls back to the recipe's own amount when Spoonacular sent no conversion.
+ *
+ * @param {{name: string, amount: number, unit: string, us?: object, metric?: object}} one
+ * @param {string} units 'original', 'us' or 'metric'
+ */
+function inUnits(one, units) {
+  const measure = units === 'original' ? null : one[units]
+  if (!measure) {
+    return one
+  }
+  return { name: one.name, amount: measure.amount, unit: measure.unit }
 }
 
 /**
@@ -88,6 +110,7 @@ export default function RecipeDetailPage() {
   // showing Spoonacular's original phrases rather than a scaled line nobody
   // asked for.
   const [servings, setServings] = useState(null)
+  const [units, setUnits] = useState('original')
   const [isFavorite, setIsFavorite] = useState(false)
   const [collections, setCollections] = useState([])
   const [errorMessage, setErrorMessage] = useState('')
@@ -425,17 +448,30 @@ export default function RecipeDetailPage() {
                 </button>
               </div>
 
+              <div className="units-switch" role="group" aria-label="Units">
+                {UNIT_CHOICES.map((choice) => (
+                  <button
+                    key={choice.value}
+                    type="button"
+                    aria-pressed={units === choice.value}
+                    onClick={() => setUnits(choice.value)}
+                  >
+                    {choice.label}
+                  </button>
+                ))}
+              </div>
+
               {recipe.ingredients.length === 0 ? (
                 <p>No ingredients were listed for this recipe.</p>
               ) : (
                 <ul className="ingredients-list">
-                  {servings === recipe.servings
+                  {units === 'original' && servings === recipe.servings
                     ? recipe.ingredients.map((one, position) => (
                       <li key={position}>{one}</li>
                     ))
                     : (recipe.ingredientAmounts ?? []).map((one, position) => (
                       <li key={position}>
-                        {scaledIngredientLine(one, servings, recipe.servings)}
+                        {scaledIngredientLine(inUnits(one, units), servings, recipe.servings)}
                       </li>
                     ))}
                 </ul>

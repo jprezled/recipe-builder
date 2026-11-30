@@ -358,6 +358,42 @@ class RecipeServiceTest {
                 new IngredientAmountDto("olive oil", 3.0, "tablespoons"));
    }
 
+   @Test
+   void recipeDetailCarriesTheUsAndMetricAmounts() {
+        SpoonacularRecipeInformation.Measures measures = new SpoonacularRecipeInformation.Measures(
+                new SpoonacularRecipeInformation.Measure(3.527, "oz"),
+                new SpoonacularRecipeInformation.Measure(100.0, "g"));
+        SpoonacularRecipeInformation theirs = mock(SpoonacularRecipeInformation.class);
+        when(theirs.id()).thenReturn(716429L);
+        when(theirs.extendedIngredients()).thenReturn(List.of(
+                new SpoonacularRecipeInformation.ExtendedIngredient(
+                        "spaghettini", "100 grams Spaghettini", "Pasta and Rice", 100.0, "grams", measures)));
+        when(client.getRecipe(716429L)).thenReturn(theirs);
+
+        RecipeDetailDto detail = service.getRecipe(716429L);
+
+        assertThat(detail.ingredientAmounts()).containsExactly(
+                new IngredientAmountDto("spaghettini", 100.0, "grams",
+                        new IngredientAmountDto.Measure(3.527, "oz"),
+                        new IngredientAmountDto.Measure(100.0, "g")));
+   }
+
+   /** Spoonacular sent no conversions: the amount still arrives, the two systems are null. */
+   @Test
+   void recipeDetailLeavesTheSystemsNullWhenNoMeasuresWereSent() {
+        SpoonacularRecipeInformation theirs = mock(SpoonacularRecipeInformation.class);
+        when(theirs.id()).thenReturn(716429L);
+        when(theirs.extendedIngredients()).thenReturn(List.of(
+                new SpoonacularRecipeInformation.ExtendedIngredient(
+                        "garlic", "3 cloves of garlic", "Produce", 3.0, "cloves")));
+        when(client.getRecipe(716429L)).thenReturn(theirs);
+
+        RecipeDetailDto detail = service.getRecipe(716429L);
+
+        assertThat(detail.ingredientAmounts().get(0).us()).isNull();
+        assertThat(detail.ingredientAmounts().get(0).metric()).isNull();
+   }
+
    /** Not fatal: a database that is down must not stop a recipe page drawing. */
    @Test
    void aDatabaseFailureDoesNotStopTheRecipeBeingReturned() {
