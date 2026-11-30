@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import RecipeDetailPage from './RecipeDetailPage'
-import { addFavorite, getFavorites, getRecipe, getRecipeCost } from '../api/recipes'
+import { addFavorite, getFavorites, getRecipe, getRecipeCost, saveNote } from '../api/recipes'
 import { getCollections } from '../api/collections'
 
 vi.mock('../api/recipes')
@@ -638,6 +638,24 @@ describe('RecipeDetailPage', () => {
 
     expect(button).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByRole('heading', { name: 'My Note' })).not.toBeInTheDocument()
+  })
+
+  it('keeps a just-saved note after the panel is closed and reopened', async () => {
+    const user = userEvent.setup()
+    getFavorites.mockResolvedValue([{ ...RECIPE, note: null }])
+    saveNote.mockResolvedValue(undefined)
+    renderDetail()
+
+    const button = await screen.findByRole('button', { name: 'My note' })
+    await user.click(button)
+    await user.click(screen.getByRole('button', { name: 'Add a note' }))
+    await user.type(screen.getByLabelText('Your note'), 'Use less chili.')
+    await user.click(screen.getByRole('button', { name: 'Save note' }))
+
+    await user.click(button)
+    await user.click(button)
+
+    expect(screen.getByText('Use less chili.')).toBeInTheDocument()
   })
 
   it('makes no extra request when the note panel opens', async () => {

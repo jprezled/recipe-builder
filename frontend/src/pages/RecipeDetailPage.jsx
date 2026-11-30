@@ -487,7 +487,7 @@ export default function RecipeDetailPage() {
                     // The same component the favourites page uses, not a copy.
                     // key: RecipeNote reads its note prop only once, so a new
                     // note must build a fresh component or the box opens blank.
-                    <RecipeNote key={note ?? ''} recipeId={recipe.id} note={note} />
+                    <RecipeNote key={note ?? ''} recipeId={recipe.id} note={note} onSaved={setNote} />
                   ) : (
                     <p className="note-empty">Save this recipe to add a note.</p>
                   )}
