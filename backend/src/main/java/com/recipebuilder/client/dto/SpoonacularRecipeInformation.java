@@ -43,13 +43,30 @@ public record SpoonacularRecipeInformation(
     */
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record ExtendedIngredient(String name, String original, String aisle,
-            double amount, String unit) {
+            double amount, String unit, Measures measures) {
 
         /** The shape this record had before RB-291, for the call sites that
          *  don't need a scalable amount. */
         public ExtendedIngredient(String name, String original, String aisle) {
-            this(name, original, aisle, 0, null);
+            this(name, original, aisle, 0, null, null);
         }
+
+        /** The shape before the US/metric switch, for the call sites that
+         *  don't need either conversion. */
+        public ExtendedIngredient(String name, String original, String aisle,
+                double amount, String unit) {
+            this(name, original, aisle, amount, unit, null);
+        }
+    }
+
+    /** Their own conversion of one ingredient's amount into each system. */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Measures(Measure us, Measure metric) {
+    }
+
+    /** unitShort rather than unitLong: "tsp" and "g", not "teaspoon" and "grams". */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Measure(double amount, String unitShort) {
     }
 
     /**
