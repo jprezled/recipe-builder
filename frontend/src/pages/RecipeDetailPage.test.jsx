@@ -407,6 +407,18 @@ describe('RecipeDetailPage', () => {
       expect(groupUnder('Baking').getByText('1 cup flour')).toBeInTheDocument()
     })
 
+    // Sits in the left column with the other cards, not full width below them.
+    it('opens in the left column under Ingredients', async () => {
+      renderDetail()
+      await openPanel()
+
+      const shopping = screen.getByRole('heading', { name: 'Shopping list' }).closest('section')
+      const ingredients = screen.getByRole('heading', { name: 'Ingredients' }).closest('section')
+      expect(shopping.parentElement).toHaveClass('column-left')
+      expect(ingredients.compareDocumentPosition(shopping))
+        .toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+    })
+
     // 5. Nothing to open, so no button.
     it('has no Shopping list button when the recipe lists no ingredients', async () => {
       getRecipe.mockResolvedValue({ ...RECIPE, ingredients: [], allIngredients: [] })
@@ -803,6 +815,36 @@ describe('RecipeDetailPage', () => {
       await user.click(await screen.findByRole('button', { name: /what i need to buy/i }))
 
       expect(getRecipeCost).toHaveBeenCalledWith(660101, 'garlic')
+    })
+
+    it('counts a ticked shopping line as already had, and unticking undoes it', async () => {
+      localStorage.clear()
+      getRecipeCost.mockResolvedValue({
+        total: 3.92, youHave: 0, youNeed: 3.92,
+        items: [
+          { name: 'garlic', price: 0.2, inPantry: false },
+          { name: 'olive oil', price: 1.1, inPantry: false },
+        ],
+      })
+      const user = userEvent.setup()
+      renderDetail()
+
+      await user.click(await screen.findByRole('button', { name: /what i need to buy/i }))
+      await screen.findByText(/3\.92/)
+      await user.click(screen.getByRole('button', { name: /shopping list/i }))
+      const garlicBox = screen.getByRole('checkbox', { name: '3 cloves of garlic (minced)' })
+
+      await user.click(garlicBox)
+
+      const garlicCost = screen.getByText('garlic', { selector: '.cost-name' }).closest('li')
+      expect(garlicCost).toHaveClass('cost-have')
+      expect(screen.getByText(/3\.72/)).toBeInTheDocument()
+      expect(screen.getByText(/0\.20 already in your kitchen/)).toBeInTheDocument()
+
+      await user.click(garlicBox)
+
+      expect(garlicCost).not.toHaveClass('cost-have')
+      expect(screen.getByText(/3\.92/)).toBeInTheDocument()
     })
 
     it('says the prices are a guide rather than a quote', async () => {

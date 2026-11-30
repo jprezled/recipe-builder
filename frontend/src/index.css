@@ -1660,8 +1660,8 @@ a.button {
   }
 }
 
-/* RB-291/RB-295: ingredients, nutrition and the note on the left; instructions
-   and the shopping cost on the right. Grouped into column wrappers rather
+/* RB-291/RB-295: ingredients, nutrition, the note and the shopping list on the
+   left; instructions and the shopping cost on the right. Grouped into column wrappers rather
    than left as direct grid children, so each column stacks its own panels
    instead of the grid alternating them left-right in document order. */
 .recipe-body-columns {
