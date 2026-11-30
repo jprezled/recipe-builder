@@ -93,6 +93,31 @@ function groupByAisle(allIngredients = []) {
 }
 
 /**
+ * Whether the cost panel should count one priced item as already in the
+ * kitchen: the pantry said so, or its shopping-list line is ticked.
+ *
+ * The price list names things differently from the recipe ("dried basil"
+ * there, "basil" here), so a name matches either way round - the same rule
+ * the backend uses for the pantry.
+ *
+ * @param {{name: string, inPantry: boolean}} item one line of the cost panel
+ * @param {string[]} tickedNames lower-case names of the ticked shopping lines
+ */
+function isAlreadyHad(item, tickedNames) {
+  if (item.inPantry) {
+    return true
+  }
+
+  const name = item.name.toLowerCase()
+  for (const ticked of tickedNames) {
+    if (name.includes(ticked) || ticked.includes(name)) {
+      return true
+    }
+  }
+  return false
+}
+
+/**
  * The page for one recipe, named by the id in the address.
  *
  * The heading, image, description slot, button group and two sections are
@@ -282,6 +307,21 @@ export default function RecipeDetailPage() {
     }
   }
 
+  // The cost panel's figures, recomputed from the ticks rather than taken
+  // from the reply as-is, so ticking a shopping line moves the total.
+  const tickedNames = (recipe?.allIngredients ?? [])
+    .filter((one) => checkedLines.has(one.line))
+    .map((one) => one.name.toLowerCase())
+  let costYouHave = 0
+  if (cost != null) {
+    for (const item of cost.items) {
+      if (isAlreadyHad(item, tickedNames)) {
+        costYouHave += item.price
+      }
+    }
+  }
+  const costYouNeed = cost != null ? cost.total - costYouHave : 0
+
   return (
     <main className="detail-page">
       {/* One step back in history rather than a fixed address, so this
@@ -415,9 +455,9 @@ export default function RecipeDetailPage() {
           {costError && <p role="alert">{costError}</p>}
 
           {/* RB-291/RB-295: Ingredients and Instructions always stay, one
-              per column. Nutrition Facts, My Note and the shopping cost are
-              drop-downs into the same column layout, controlled by the
-              buttons above. */}
+              per column. Nutrition Facts, My Note, the shopping list and the
+              shopping cost are drop-downs into the same column layout,
+              controlled by the buttons above. */}
           <div className="recipe-body-columns">
           <div className="column-left">
             <section className="detail-section ingredients-panel">
@@ -528,6 +568,34 @@ export default function RecipeDetailPage() {
                 </section>
               ),
             )}
+
+            {isShoppingOpen && (
+              <section className="detail-section" id="shopping-list">
+                <h2>Shopping list</h2>
+                {groupByAisle(recipe.allIngredients).map(([category, items]) => (
+                  <div key={category}>
+                    <h3>{category}</h3>
+                    <ul className="shopping-items ingredients-list">
+                      {items.map((one, position) => (
+                        <li
+                          key={position}
+                          className={checkedLines.has(one.line) ? 'shopping-checked' : undefined}
+                        >
+                          <label>
+                            <input
+                              type="checkbox"
+                              checked={checkedLines.has(one.line)}
+                              onChange={() => toggleChecked(one.line)}
+                            />{' '}
+                            {one.line}
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </section>
+            )}
           </div>
 
           <div className="column-right">
@@ -549,18 +617,21 @@ export default function RecipeDetailPage() {
                 <h2>What I need to buy</h2>
 
                 <p className="cost-headline">
-                  About <strong>${cost.youNeed.toFixed(2)}</strong> of shopping
-                  {cost.youHave > 0 && (
-                    <> · ${cost.youHave.toFixed(2)} already in your kitchen</>
+                  About <strong>${costYouNeed.toFixed(2)}</strong> of shopping
+                  {costYouHave > 0 && (
+                    <> · ${costYouHave.toFixed(2)} already in your kitchen</>
                   )}
                 </p>
 
                 <ul className="cost-list">
                   {cost.items.map((item) => (
-                    <li key={item.name} className={item.inPantry ? 'cost-have' : undefined}>
+                    <li
+                      key={item.name}
+                      className={isAlreadyHad(item, tickedNames) ? 'cost-have' : undefined}
+                    >
                       <span className="cost-name">{item.name}</span>
                       <span className="nutrition-amount">${item.price.toFixed(2)}</span>
-                      {item.inPantry && (
+                      {isAlreadyHad(item, tickedNames) && (
                         // The tick carries meaning, so it needs a label - the
                         // strike-through alone says nothing to a screen reader.
                         <span className="cost-tag" role="img" aria-label="already in your kitchen">
@@ -580,35 +651,6 @@ export default function RecipeDetailPage() {
             )}
           </div>
           </div>
-
-          {isShoppingOpen && (
-          <section className="detail-section" id="shopping-list">
-            <h2>Shopping list</h2>
-            {groupByAisle(recipe.allIngredients).map(([category, items]) => (
-                <div key={category}>
-                  <h3>{category}</h3>
-                  <ul className="shopping-items ingredients-list">
-                    {items.map((one, position) => (
-                      <li
-                        key={position}
-                        className={checkedLines.has(one.line) ? 'shopping-checked' : undefined}
-                      >
-                        <label>
-                          <input
-                            type="checkbox"
-                            checked={checkedLines.has(one.line)}
-                            onChange={() => toggleChecked(one.line)}
-                          />{' '}
-                          {one.line}
-                        </label>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-            ))}
-          </section>
-          )}
-
         </>
       )}
     </main>
