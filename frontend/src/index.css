@@ -1683,14 +1683,6 @@ a.button {
   margin-top: 0;
 }
 
-/* Capped and scrollable, rather than growing with the list, so the
-   ingredients column never ends up taller than the instructions beside it
-   on a recipe with a long shopping list and only a few steps. */
-.ingredients-scroll {
-  max-height: 420px;
-  overflow-y: auto;
-}
-
 /* Peter's RB-295 additions: min-width: 0 lets a grid column shrink below its
    longest word, so a long ingredient cannot push the page wider than the
    screen. */
@@ -1702,10 +1694,6 @@ a.button {
 @media (max-width: 700px) {
   .recipe-body-columns {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .ingredients-scroll {
-    max-height: none;
   }
 }
 

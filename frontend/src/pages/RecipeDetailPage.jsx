@@ -428,19 +428,17 @@ export default function RecipeDetailPage() {
               {recipe.ingredients.length === 0 ? (
                 <p>No ingredients were listed for this recipe.</p>
               ) : (
-                <div className="ingredients-scroll">
-                  <ul className="ingredients-list">
-                    {servings === recipe.servings
-                      ? recipe.ingredients.map((one, position) => (
-                        <li key={position}>{one}</li>
-                      ))
-                      : (recipe.ingredientAmounts ?? []).map((one, position) => (
-                        <li key={position}>
-                          {scaledIngredientLine(one, servings, recipe.servings)}
-                        </li>
-                      ))}
-                  </ul>
-                </div>
+                <ul className="ingredients-list">
+                  {servings === recipe.servings
+                    ? recipe.ingredients.map((one, position) => (
+                      <li key={position}>{one}</li>
+                    ))
+                    : (recipe.ingredientAmounts ?? []).map((one, position) => (
+                      <li key={position}>
+                        {scaledIngredientLine(one, servings, recipe.servings)}
+                      </li>
+                    ))}
+                </ul>
               )}
             </section>
 
