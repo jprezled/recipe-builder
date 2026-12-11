@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2288" height="1526" viewBox="0 0 2288 1526" font-family="Arial, Helvetica, sans-serif" font-size="11">
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="black" stroke-width="1.5"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="1144" y="36" font-size="18" text-anchor="middle">Recipe Builder - Design Class Diagram (simplified)</text>
+<rect x="30" y="64" width="2228" height="326" fill="none" stroke="black"/>
+<text x="1144" y="82" font-weight="bold" text-anchor="middle">controller</text>
+<rect x="30" y="510" width="2228" height="354" fill="none" stroke="black"/>
+<text x="1144" y="528" font-weight="bold" text-anchor="middle">service</text>
+<rect x="30" y="984" width="2228" height="354" fill="none" stroke="black"/>
+<text x="1144" y="1002" font-weight="bold" text-anchor="middle">repository / client</text>
+<polyline points="184.0,168.0 184.0,540.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="664.0,224.0 664.0,540.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="1144.0,196.0 1144.0,540.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="1617.0,196.0 1617.0,540.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="2104.0,196.0 2104.0,540.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="1864.0,346.0 1864.0,498.0 1631.0,498.0 1631.0,540.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="417.0,360.0 417.0,732.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="904.0,374.0 904.0,732.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="1384.0,346.0 1384.0,732.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="650.0,698.0 650.0,720.0 431.0,720.0 431.0,732.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="1631.0,684.0 1631.0,712.0 1857.0,712.0 1857.0,732.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="2111.0,628.0 2111.0,704.0 1871.0,704.0 1871.0,732.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="417.0,848.0 417.0,972.0 311.0,972.0 311.0,1014.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="184.0,614.0 184.0,964.0 297.0,964.0 297.0,1014.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="678.0,698.0 678.0,956.0 777.0,956.0 777.0,1014.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="904.0,848.0 904.0,948.0 791.0,948.0 791.0,1014.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="1617.0,684.0 1617.0,940.0 1744.0,940.0 1744.0,1014.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="2097.0,628.0 2097.0,932.0 1758.0,932.0 1758.0,1014.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="1384.0,820.0 1384.0,924.0 1730.0,924.0 1730.0,1014.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="1144.0,642.0 1144.0,1192.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="431.0,848.0 431.0,916.0 537.0,916.0 537.0,1192.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<polyline points="664.0,698.0 664.0,908.0 551.0,908.0 551.0,1192.0" fill="none" stroke="black" marker-end="url(#a)"/>
+<rect x="47.9" y="94" width="272.2" height="74" fill="white" stroke="black"/>
+<text x="184.0" y="109" text-anchor="middle">IngredientSuggestionController</text>
+<line x1="47.9" y1="116" x2="320.1" y2="116" stroke="black"/>
+<text x="53.9" y="133">-service : IngredientSuggestionService</text>
+<line x1="47.9" y1="142" x2="320.1" y2="142" stroke="black"/>
+<text x="53.9" y="159">+suggest(query) : List&lt;IngredientSuggestionDto&gt;</text>
+<rect x="557.9" y="94" width="212.2" height="130" fill="white" stroke="black"/>
+<text x="664.0" y="109" text-anchor="middle">FavoriteController</text>
+<line x1="557.9" y1="116" x2="770.1" y2="116" stroke="black"/>
+<text x="563.9" y="133">-service : FavoriteService</text>
+<line x1="557.9" y1="142" x2="770.1" y2="142" stroke="black"/>
+<text x="563.9" y="159">+list() : List&lt;FavoriteDto&gt;</text>
+<text x="563.9" y="173">+add(recipe) : void</text>
+<text x="563.9" y="187">+remove(id) : void</text>
+<text x="563.9" y="201">+note(id, note) : void</text>
+<text x="563.9" y="215">+collection(id, collectionId) : void</text>
+<rect x="1027.0" y="94" width="234.0" height="102" fill="white" stroke="black"/>
+<text x="1144.0" y="109" text-anchor="middle">RatingController</text>
+<line x1="1027.0" y1="116" x2="1261.0" y2="116" stroke="black"/>
+<text x="1033.0" y="133">-service : RatingService</text>
+<line x1="1027.0" y1="142" x2="1261.0" y2="142" stroke="black"/>
+<text x="1033.0" y="159">+get(id) : RatingDto</text>
+<text x="1033.0" y="173">+submit(id, body) : RatingDto</text>
+<text x="1033.0" y="187">+summaries(ids) : List&lt;RatingSummaryDto&gt;</text>
+<rect x="1539.7" y="94" width="168.6" height="102" fill="white" stroke="black"/>
+<text x="1624.0" y="109" text-anchor="middle">UserController</text>
+<line x1="1539.7" y1="116" x2="1708.3" y2="116" stroke="black"/>
+<text x="1545.7" y="133">-service : UserService</text>
+<line x1="1539.7" y1="142" x2="1708.3" y2="142" stroke="black"/>
+<text x="1545.7" y="159">+signUp(request) : UserDto</text>
+<text x="1545.7" y="173">+changePassword(body) : void</text>
+<text x="1545.7" y="187">+deleteAccount(body) : void</text>
+<rect x="2006.1" y="94" width="195.8" height="102" fill="white" stroke="black"/>
+<text x="2104.0" y="109" text-anchor="middle">SessionController</text>
+<line x1="2006.1" y1="116" x2="2201.9" y2="116" stroke="black"/>
+<text x="2012.1" y="133">-service : SessionService</text>
+<line x1="2006.1" y1="142" x2="2201.9" y2="142" stroke="black"/>
+<text x="2012.1" y="159">+signIn(body) : UserDto</text>
+<text x="2012.1" y="173">+signOut() : ResponseEntity&lt;Void&gt;</text>
+<text x="2012.1" y="187">+whoAmI() : UserDto</text>
+<rect x="222.5" y="258" width="402.9" height="102" fill="white" stroke="black"/>
+<text x="424.0" y="273" text-anchor="middle">RecipeController</text>
+<line x1="222.5" y1="280" x2="625.5" y2="280" stroke="black"/>
+<text x="228.5" y="297">-service : RecipeService</text>
+<line x1="222.5" y1="306" x2="625.5" y2="306" stroke="black"/>
+<text x="228.5" y="323">+search(ingredients, diet, intolerances, sort) : List&lt;RecipeSummaryDto&gt;</text>
+<text x="228.5" y="337">+one(id) : RecipeDetailDto</text>
+<text x="228.5" y="351">+cost(id, ingredients) : RecipeCostDto</text>
+<rect x="808.8" y="258" width="190.4" height="116" fill="white" stroke="black"/>
+<text x="904.0" y="273" text-anchor="middle">CollectionController</text>
+<line x1="808.8" y1="280" x2="999.2" y2="280" stroke="black"/>
+<text x="814.8" y="297">-service : CollectionService</text>
+<line x1="808.8" y1="306" x2="999.2" y2="306" stroke="black"/>
+<text x="814.8" y="323">+list() : List&lt;CollectionDto&gt;</text>
+<text x="814.8" y="337">+create(request) : CollectionDto</text>
+<text x="814.8" y="351">+rename(id, request) : void</text>
+<text x="814.8" y="365">+delete(id) : void</text>
+<rect x="1267.0" y="258" width="234.0" height="88" fill="white" stroke="black"/>
+<text x="1384.0" y="273" text-anchor="middle">RestrictionsController</text>
+<line x1="1267.0" y1="280" x2="1501.0" y2="280" stroke="black"/>
+<text x="1273.0" y="297">-service : RestrictionsPreferenceService</text>
+<line x1="1267.0" y1="306" x2="1501.0" y2="306" stroke="black"/>
+<text x="1273.0" y="323">+get() : SavedRestrictionsDto</text>
+<text x="1273.0" y="337">+save(choices) : void</text>
+<rect x="1796.0" y="258" width="135.9" height="88" fill="white" stroke="black"/>
+<text x="1864.0" y="273" text-anchor="middle">PantryController</text>
+<line x1="1796.0" y1="280" x2="1932.0" y2="280" stroke="black"/>
+<text x="1802.0" y="297">-service : UserService</text>
+<line x1="1796.0" y1="306" x2="1932.0" y2="306" stroke="black"/>
+<text x="1802.0" y="323">+get() : String</text>
+<text x="1802.0" y="337">+save(pantry) : void</text>
+<rect x="47.9" y="540" width="272.2" height="74" fill="white" stroke="black"/>
+<text x="184.0" y="555" text-anchor="middle">IngredientSuggestionService</text>
+<line x1="47.9" y1="562" x2="320.1" y2="562" stroke="black"/>
+<text x="53.9" y="579">-client : SpoonacularClient</text>
+<line x1="47.9" y1="588" x2="320.1" y2="588" stroke="black"/>
+<text x="53.9" y="605">+suggest(query) : List&lt;IngredientSuggestionDto&gt;</text>
+<rect x="519.8" y="540" width="288.5" height="158" fill="white" stroke="black"/>
+<text x="664.0" y="555" text-anchor="middle">FavoriteService</text>
+<line x1="519.8" y1="562" x2="808.2" y2="562" stroke="black"/>
+<text x="525.8" y="579">-repository : FavoriteRepository</text>
+<text x="525.8" y="593">-collections : CollectionRepository</text>
+<text x="525.8" y="607">-recipes : RecipeService</text>
+<line x1="519.8" y1="616" x2="808.2" y2="616" stroke="black"/>
+<text x="525.8" y="633">+add(userId, recipe) : void</text>
+<text x="525.8" y="647">+list(userId) : List&lt;FavoriteDto&gt;</text>
+<text x="525.8" y="661">+remove(userId, id) : void</text>
+<text x="525.8" y="675">+saveNote(userId, id, note) : void</text>
+<text x="525.8" y="689">+moveToCollection(userId, id, collectionId) : void</text>
+<rect x="1010.6" y="540" width="266.7" height="102" fill="white" stroke="black"/>
+<text x="1144.0" y="555" text-anchor="middle">RatingService</text>
+<line x1="1010.6" y1="562" x2="1277.3" y2="562" stroke="black"/>
+<text x="1016.6" y="579">-ratings : RatingRepository</text>
+<line x1="1010.6" y1="588" x2="1277.3" y2="588" stroke="black"/>
+<text x="1016.6" y="605">+submit(userId, recipeId, rating) : RatingDto</text>
+<text x="1016.6" y="619">+get(userId, recipeId) : RatingDto</text>
+<text x="1016.6" y="633">+summaries(recipeIds) : List&lt;RatingSummaryDto&gt;</text>
+<rect x="1496.1" y="540" width="255.8" height="144" fill="white" stroke="black"/>
+<text x="1624.0" y="555" text-anchor="middle">UserService</text>
+<line x1="1496.1" y1="562" x2="1751.9" y2="562" stroke="black"/>
+<text x="1502.1" y="579">-users : UserRepository</text>
+<text x="1502.1" y="593">-hasher : PasswordHasher</text>
+<line x1="1496.1" y1="602" x2="1751.9" y2="602" stroke="black"/>
+<text x="1502.1" y="619">+signUp(request) : UserDto</text>
+<text x="1502.1" y="633">+getPantry(userId) : String</text>
+<text x="1502.1" y="647">+updatePantry(userId, pantry) : void</text>
+<text x="1502.1" y="661">+changePassword(userId, current, new) : void</text>
+<text x="1502.1" y="675">+deleteAccount(userId, current) : void</text>
+<rect x="1995.2" y="540" width="217.7" height="88" fill="white" stroke="black"/>
+<text x="2104.0" y="555" text-anchor="middle">SessionService</text>
+<line x1="1995.2" y1="562" x2="2212.8" y2="562" stroke="black"/>
+<text x="2001.2" y="579">-users : UserRepository</text>
+<text x="2001.2" y="593">-hasher : PasswordHasher</text>
+<line x1="1995.2" y1="602" x2="2212.8" y2="602" stroke="black"/>
+<text x="2001.2" y="619">+signIn(username, password) : UserDto</text>
+<rect x="217.1" y="732" width="413.9" height="116" fill="white" stroke="black"/>
+<text x="424.0" y="747" text-anchor="middle">RecipeService</text>
+<line x1="217.1" y1="754" x2="630.9" y2="754" stroke="black"/>
+<text x="223.1" y="771">-client : SpoonacularClient</text>
+<text x="223.1" y="785">-favorites : FavoriteRepository</text>
+<line x1="217.1" y1="794" x2="630.9" y2="794" stroke="black"/>
+<text x="223.1" y="811">+searchByIngredients(ingredients, choices, sort) : List&lt;RecipeSummaryDto&gt;</text>
+<text x="223.1" y="825">+getRecipe(id) : RecipeDetailDto</text>
+<text x="223.1" y="839">+getRecipeCost(id, pantry) : RecipeCostDto</text>
+<rect x="795.2" y="732" width="217.7" height="116" fill="white" stroke="black"/>
+<text x="904.0" y="747" text-anchor="middle">CollectionService</text>
+<line x1="795.2" y1="754" x2="1012.8" y2="754" stroke="black"/>
+<text x="801.2" y="771">-repository : CollectionRepository</text>
+<line x1="795.2" y1="780" x2="1012.8" y2="780" stroke="black"/>
+<text x="801.2" y="797">+list(userId) : List&lt;CollectionDto&gt;</text>
+<text x="801.2" y="811">+create(userId, name) : CollectionDto</text>
+<text x="801.2" y="825">+rename(userId, id, name) : void</text>
+<text x="801.2" y="839">+delete(userId, id) : void</text>
+<rect x="1267.0" y="732" width="234.0" height="88" fill="white" stroke="black"/>
+<text x="1384.0" y="747" text-anchor="middle">RestrictionsPreferenceService</text>
+<line x1="1267.0" y1="754" x2="1501.0" y2="754" stroke="black"/>
+<text x="1273.0" y="771">-repository : UserRepository</text>
+<line x1="1267.0" y1="780" x2="1501.0" y2="780" stroke="black"/>
+<text x="1273.0" y="797">+get(userId) : SavedRestrictionsDto</text>
+<text x="1273.0" y="811">+save(userId, diet, intolerances) : void</text>
+<rect x="1763.3" y="732" width="201.3" height="70" fill="white" stroke="black"/>
+<text x="1864.0" y="747" text-anchor="middle">PasswordHasher</text>
+<line x1="1763.3" y1="754" x2="1964.6" y2="754" stroke="black"/>
+<line x1="1763.3" y1="762" x2="1964.6" y2="762" stroke="black"/>
+<text x="1769.3" y="779">+hash(password) : String</text>
+<text x="1769.3" y="793">+matches(password, hash) : boolean</text>
+<rect x="140.7" y="1014" width="326.7" height="116" fill="white" stroke="black"/>
+<text x="304.0" y="1029" text-anchor="middle">SpoonacularClient</text>
+<line x1="140.7" y1="1036" x2="467.3" y2="1036" stroke="black"/>
+<text x="146.7" y="1053">-apiKey : String</text>
+<line x1="140.7" y1="1062" x2="467.3" y2="1062" stroke="black"/>
+<text x="146.7" y="1079">+searchByIngredients(...) : List&lt;SpoonacularSearchResult&gt;</text>
+<text x="146.7" y="1093">+getRecipe(id) : SpoonacularRecipeInformation</text>
+<text x="146.7" y="1107">+suggestIngredients(query, number) : List&lt;...&gt;</text>
+<text x="146.7" y="1121">+getPriceBreakdown(id) : SpoonacularPriceBreakdown</text>
+<rect x="661.5" y="1014" width="244.9" height="116" fill="white" stroke="black"/>
+<text x="784.0" y="1029" text-anchor="middle">CollectionRepository</text>
+<line x1="661.5" y1="1036" x2="906.4" y2="1036" stroke="black"/>
+<text x="667.5" y="1053">-db : JdbcTemplate</text>
+<line x1="661.5" y1="1062" x2="906.4" y2="1062" stroke="black"/>
+<text x="667.5" y="1079">+findForUser(userId) : List&lt;CollectionDto&gt;</text>
+<text x="667.5" y="1093">+create(userId, name) : CollectionDto</text>
+<text x="667.5" y="1107">+rename(userId, id, name) : int</text>
+<text x="667.5" y="1121">+delete(userId, id) : int</text>
+<rect x="1594.3" y="1014" width="299.4" height="144" fill="white" stroke="black"/>
+<text x="1744.0" y="1029" text-anchor="middle">UserRepository</text>
+<line x1="1594.3" y1="1036" x2="1893.7" y2="1036" stroke="black"/>
+<text x="1600.3" y="1053">-db : JdbcTemplate</text>
+<line x1="1594.3" y1="1062" x2="1893.7" y2="1062" stroke="black"/>
+<text x="1600.3" y="1079">+findByUsername(username) : StoredUser</text>
+<text x="1600.3" y="1093">+insert(username, email, hash) : StoredUser</text>
+<text x="1600.3" y="1107">+updatePantry(userId, pantry) : void</text>
+<text x="1600.3" y="1121">+updatePassword(userId, hash) : void</text>
+<text x="1600.3" y="1135">+saveRestrictions(userId, diet, intolerances) : void</text>
+<text x="1600.3" y="1149">+deleteById(userId) : void</text>
+<rect x="402.5" y="1192" width="283.1" height="130" fill="white" stroke="black"/>
+<text x="544.0" y="1207" text-anchor="middle">FavoriteRepository</text>
+<line x1="402.5" y1="1214" x2="685.5" y2="1214" stroke="black"/>
+<text x="408.5" y="1231">-db : JdbcTemplate</text>
+<line x1="402.5" y1="1240" x2="685.5" y2="1240" stroke="black"/>
+<text x="408.5" y="1257">+save(userId, recipe, ingredients) : void</text>
+<text x="408.5" y="1271">+findForUser(userId) : List&lt;FavoriteDto&gt;</text>
+<text x="408.5" y="1285">+saveNote(userId, id, note) : int</text>
+<text x="408.5" y="1299">+remove(userId, id) : void</text>
+<text x="408.5" y="1313">+moveToCollection(userId, id, collectionId) : int</text>
+<rect x="1016.1" y="1192" width="255.8" height="102" fill="white" stroke="black"/>
+<text x="1144.0" y="1207" text-anchor="middle">RatingRepository</text>
+<line x1="1016.1" y1="1214" x2="1271.9" y2="1214" stroke="black"/>
+<text x="1022.1" y="1231">-db : JdbcTemplate</text>
+<line x1="1016.1" y1="1240" x2="1271.9" y2="1240" stroke="black"/>
+<text x="1022.1" y="1257">+upsert(userId, id, rating) : void</text>
+<text x="1022.1" y="1271">+aggregateFor(id) : RatingSummaryDto</text>
+<text x="1022.1" y="1285">+aggregatesFor(ids) : List&lt;RatingSummaryDto&gt;</text>
+<rect x="1673.0" y="1362" width="585.0" height="140" fill="white" stroke="black"/>
+<line x1="1807.5" y1="1362" x2="1807.5" y2="1502" stroke="black"/>
+<text x="1681.0" y="1376" font-weight="bold">Symbol</text>
+<text x="1815.5" y="1376" font-weight="bold">Meaning</text>
+<line x1="1673.0" y1="1382" x2="2258.0" y2="1382" stroke="black"/>
+<text x="1681.0" y="1396">Box</text>
+<text x="1815.5" y="1396">a Java class: name, then private fields, then public methods</text>
+<line x1="1673.0" y1="1402" x2="2258.0" y2="1402" stroke="black"/>
+<text x="1681.0" y="1416">Outer box with a name</text>
+<text x="1815.5" y="1416">a package: one layer of the backend</text>
+<line x1="1673.0" y1="1422" x2="2258.0" y2="1422" stroke="black"/>
+<text x="1681.0" y="1436">+ / -</text>
+<text x="1815.5" y="1436">public / private</text>
+<line x1="1673.0" y1="1442" x2="2258.0" y2="1442" stroke="black"/>
+<text x="1681.0" y="1456">name : Type</text>
+<text x="1815.5" y="1456">a field and the class or type it holds</text>
+<line x1="1673.0" y1="1462" x2="2258.0" y2="1462" stroke="black"/>
+<text x="1681.0" y="1476">method(params) : Type</text>
+<text x="1815.5" y="1476">a method, its parameter names, and the type it returns</text>
+<line x1="1673.0" y1="1482" x2="2258.0" y2="1482" stroke="black"/>
+<text x="1681.0" y="1496">solid arrow</text>
+<text x="1815.5" y="1496">uses: the class at the tail holds the class at the head as a field and calls it</text>
+</svg>
