@@ -17,46 +17,48 @@ package controller {
   }
   class FavoriteController {
     - service : FavoriteService
-    + list(http) : List<FavoriteDto>
-    + add(recipe : FavoriteRequest, http) : void
-    + remove(id : long, http) : void
-    + note(id : long, note : String, http) : void
-    + collection(id : long, collectionId : String, http) : void
+    + list(http : HttpServletRequest) : List<FavoriteDto>
+    + add(recipe : FavoriteRequest, http : HttpServletRequest) : void
+    + remove(id : long, http : HttpServletRequest) : void
+    + note(id : long, note : String, http : HttpServletRequest) : void
+    + collection(id : long, collectionId : String, http : HttpServletRequest) : void
   }
   class CollectionController {
     - service : CollectionService
-    + list(http) : List<CollectionDto>
-    + create(request : CollectionRequest, http) : CollectionDto
-    + rename(id : long, request : CollectionRequest, http) : void
-    + delete(id : long, http) : void
+    + list(http : HttpServletRequest) : List<CollectionDto>
+    + create(request : CollectionRequest, http : HttpServletRequest) : CollectionDto
+    + rename(id : long, request : CollectionRequest, http : HttpServletRequest) : void
+    + delete(id : long, http : HttpServletRequest) : void
   }
   class RatingController {
     - service : RatingService
-    + get(id : long, http) : RatingDto
-    + submit(id : long, body : RatingRequest, http) : RatingDto
+    + get(id : long, http : HttpServletRequest) : RatingDto
+    + submit(id : long, body : RatingRequest, http : HttpServletRequest) : RatingDto
     + summaries(ids : String) : List<RatingSummaryDto>
   }
   class UserController {
     - service : UserService
     + signUp(request : SignUpRequest) : UserDto
-    + changePassword(body : ChangePasswordRequest, http) : void
-    + deleteAccount(body : DeleteAccountRequest, http) : void
+    + changePassword(body : ChangePasswordRequest, http : HttpServletRequest) : void
+    + deleteAccount(body : DeleteAccountRequest, http : HttpServletRequest) : void
   }
   class SessionController {
+    + {static} USER_ID : String
+    + {static} USERNAME : String
     - service : SessionService
-    + signIn(body : SignInRequest, request) : UserDto
-    + signOut(request) : ResponseEntity<Void>
-    + whoAmI(request) : UserDto
+    + signIn(body : SignInRequest, request : HttpServletRequest) : UserDto
+    + signOut(request : HttpServletRequest) : ResponseEntity<Void>
+    + whoAmI(request : HttpServletRequest) : UserDto
   }
   class PantryController {
     - service : UserService
-    + get(http) : String
-    + save(pantry : String, http) : void
+    + get(http : HttpServletRequest) : String
+    + save(pantry : String, http : HttpServletRequest) : void
   }
   class RestrictionsController {
     - service : RestrictionsPreferenceService
-    + get(http) : SavedRestrictionsDto
-    + save(choices : SavedRestrictionsDto, http) : void
+    + get(http : HttpServletRequest) : SavedRestrictionsDto
+    + save(choices : SavedRestrictionsDto, http : HttpServletRequest) : void
   }
   class IngredientSuggestionController {
     - service : IngredientSuggestionService
@@ -74,6 +76,9 @@ package service {
     + cachedPriceBreakdown(id : long) : SpoonacularPriceBreakdown <<cached>>
   }
   class FavoriteService {
+    + {static} NOTE_TOO_LONG : String
+    + {static} NOT_SAVED : String
+    + {static} NOT_SAVED_FOR_COLLECTION : String
     - repository : FavoriteRepository
     - collections : CollectionRepository
     - recipes : RecipeService
@@ -84,6 +89,10 @@ package service {
     + moveToCollection(userId : long, spoonacularId : long, collectionId : Long) : void
   }
   class CollectionService {
+    + {static} NAME_REQUIRED : String
+    + {static} NAME_TOO_LONG : String
+    + {static} NAME_TAKEN : String
+    + {static} NOT_FOUND : String
     - repository : CollectionRepository
     + list(userId : long) : List<CollectionDto>
     + create(userId : long, name : String) : CollectionDto
@@ -91,13 +100,20 @@ package service {
     + delete(userId : long, collectionId : long) : void
   }
   class RatingService {
+    + {static} OUT_OF_RANGE : String
     - ratings : RatingRepository
     + submit(userId : long, recipeId : long, rating : int) : RatingDto
     + get(userId : Long, recipeId : long) : RatingDto
     + summaries(recipeIds : List<Long>) : List<RatingSummaryDto>
   }
   class UserService {
+    + {static} USERNAME_MISSING : String
+    + {static} EMAIL_MISSING : String
+    + {static} PASSWORD_TOO_SHORT : String
+    + {static} USERNAME_TOO_LONG : String
+    + {static} EMAIL_TOO_LONG : String
     + {static} WRONG_PASSWORD : String
+    + {static} PANTRY_TOO_LONG : String
     - users : UserRepository
     - hasher : PasswordHasher
     + signUp(request : SignUpRequest) : UserDto
@@ -107,6 +123,7 @@ package service {
     + deleteAccount(userId : long, currentPassword : String) : void
   }
   class SessionService {
+    + {static} WRONG_DETAILS : String
     + {static} NOT_SIGNED_IN : String
     - users : UserRepository
     - hasher : PasswordHasher
@@ -123,6 +140,7 @@ package service {
     + cleanQuery(query : String) : String
   }
   class PasswordHasher {
+    - encoder : BCryptPasswordEncoder
     + hash(plainPassword : String) : String
     + matches(plainPassword : String, storedHash : String) : boolean
   }
@@ -157,6 +175,7 @@ package repository {
     - db : JdbcTemplate
     + findByUsername(username : String) : StoredUser
     + findById(userId : Long) : StoredUser
+    + insert(username : String, email : String, passwordHash : String, pantry : String) : StoredUser
     + insert(username : String, email : String, passwordHash : String) : StoredUser
     + updatePantry(userId : Long, pantry : String) : void
     + updatePassword(userId : long, passwordHash : String) : void
@@ -179,9 +198,9 @@ package client {
     - restTemplate : RestTemplate
     - baseUrl : String
     - apiKey : String
-    + searchByIngredients(ingredients : String, diet : String, intolerances : String, sort : String) : List<SpoonacularSearchResult>
+    + searchByIngredients(ingredients : String, number : int, choices : DietaryRestrictions, sort : String) : List<SpoonacularSearchResult>
     + getRecipe(id : long) : SpoonacularRecipeInformation
-    + suggestIngredients(query : String) : List<SpoonacularIngredientSuggestion>
+    + suggestIngredients(query : String, number : int) : List<SpoonacularIngredientSuggestion>
     + getPriceBreakdown(id : long) : SpoonacularPriceBreakdown
   }
 }
@@ -259,6 +278,7 @@ RecipeService ..> RecipeDetailDto : creates
 FavoriteRepository ..> FavoriteDto : creates
 RatingService ..> RatingDto : creates
 UserService ..> UserDto : creates
+SessionService ..> UserDto : creates
 
 legend right
   |= Symbol |= Meaning |

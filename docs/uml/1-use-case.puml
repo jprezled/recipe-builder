@@ -2,34 +2,44 @@
 !include style.iuml
 title Recipe Builder - Use Case Diagram
 skinparam packageStyle rectangle
+top to bottom direction
 
 actor "Guest Cook" as Guest
 actor "Registered Cook" as Cook
 actor "Spoonacular API" as Spoon <<external system>>
 
-Cook -|> Guest
+' Guest above Registered Cook, both on the left edge
+Guest -[hidden]down- Cook
+Cook -up-|> Guest
 
 rectangle "Recipe Builder" {
 
-  rectangle "Anyone (guest or signed in)" {
+  rectangle "Find recipes (anyone)" as G_Find {
     usecase "Enter pantry ingredients" as UC_Pantry
     usecase "Get ingredient\nsuggestions" as UC_Suggest
     usecase "Clear pantry" as UC_Clear
     usecase "Set dietary restrictions" as UC_Diet
     usecase "Search recipes\nby ingredients" as UC_Search
     usecase "Sort results" as UC_Sort
+  }
+
+  rectangle "Recipe details (anyone)" as G_Detail {
     usecase "View recipe details" as UC_Detail
     usecase "Scale servings" as UC_Scale
+    usecase "Switch units" as UC_Units
     usecase "View nutrition facts" as UC_Nutrition
     usecase "View shopping list" as UC_Shopping
     usecase "Check off\nshopping items" as UC_Check
     usecase "See what I need to buy" as UC_Cost
     usecase "View ratings" as UC_ViewRating
+  }
+
+  rectangle "Account (anyone)" as G_Account {
     usecase "Sign up" as UC_SignUp
     usecase "Sign in" as UC_SignIn
   }
 
-  rectangle "Signed-in cooks only" {
+  rectangle "Signed-in cooks only" as G_Signed {
     usecase "Sign out" as UC_SignOut
     usecase "Save / remove favorite" as UC_Fav
     usecase "Write a note" as UC_Note
@@ -40,33 +50,40 @@ rectangle "Recipe Builder" {
   }
 }
 
+' Stack the groups in one column so the diagram grows down, not across
+G_Find -[hidden]down- G_Detail
+G_Detail -[hidden]down- G_Account
+G_Account -[hidden]down- G_Signed
+
 ' Solid lines: an actor takes part in a use case
-Guest -- UC_Pantry
-Guest -- UC_Diet
-Guest -- UC_Search
-Guest -- UC_Detail
-Guest -- UC_ViewRating
-Guest -- UC_SignUp
-Guest -- UC_SignIn
+Guest -right- UC_Pantry
+Guest -right- UC_Diet
+Guest -right- UC_Search
+Guest -right- UC_Detail
+Guest -right- UC_ViewRating
+Guest -right- UC_SignUp
+Guest -right- UC_SignIn
 
-Cook -- UC_SignOut
-Cook -- UC_Fav
-Cook -- UC_Note
-Cook -- UC_Collections
-Cook -- UC_Rate
-Cook -- UC_Password
-Cook -- UC_Delete
+Cook -right- UC_SignOut
+Cook -right- UC_Fav
+Cook -right- UC_Note
+Cook -right- UC_Collections
+Cook -right- UC_Rate
+Cook -right- UC_Password
+Cook -right- UC_Delete
 
-UC_Search -- Spoon
-UC_Detail -- Spoon
-UC_Suggest -- Spoon
-UC_Cost -- Spoon
+UC_Search -right- Spoon
+UC_Detail -right- Spoon
+UC_Suggest -right- Spoon
+UC_Cost -right- Spoon
 
 ' Dotted arrows: an optional extra, pointing at the use case it adds to.
+' .up. puts each extra underneath its use case instead of beside it.
 UC_Suggest .up.> UC_Pantry : <<extend>>
 UC_Clear .up.> UC_Pantry : <<extend>>
 UC_Sort .up.> UC_Search : <<extend>>
 UC_Scale .up.> UC_Detail : <<extend>>
+UC_Units .up.> UC_Detail : <<extend>>
 UC_Nutrition .up.> UC_Detail : <<extend>>
 UC_Shopping .up.> UC_Detail : <<extend>>
 UC_Cost .up.> UC_Detail : <<extend>>
@@ -75,7 +92,7 @@ UC_Check .up.> UC_Shopping : <<extend>>
 note "When signed in, the pantry and dietary\nrestrictions are saved to the account\nautomatically." as AutoSave
 AutoSave .. UC_Pantry
 
-legend right
+legend bottom
   |= Line |= Meaning |
   | solid line | the actor takes part in this use case |
   | dotted arrow <<extend>> | an optional extra; it points at the use case it adds to |

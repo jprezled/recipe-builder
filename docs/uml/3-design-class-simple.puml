@@ -1,0 +1,199 @@
+@startuml design-class-simple
+!include style.iuml
+title Recipe Builder - Design Class Diagram (simplified)
+skinparam classAttributeIconSize 0
+skinparam nodesep 25
+skinparam ranksep 60
+hide empty members
+hide circle
+
+package controller {
+  class RecipeController {
+    - service : RecipeService
+    + search(ingredients, diet, intolerances, sort) : List<RecipeSummaryDto>
+    + one(id) : RecipeDetailDto
+    + cost(id, ingredients) : RecipeCostDto
+  }
+  class IngredientSuggestionController {
+    - service : IngredientSuggestionService
+    + suggest(query) : List<IngredientSuggestionDto>
+  }
+  class FavoriteController {
+    - service : FavoriteService
+    + list() : List<FavoriteDto>
+    + add(recipe) : void
+    + remove(id) : void
+    + note(id, note) : void
+    + collection(id, collectionId) : void
+  }
+  class CollectionController {
+    - service : CollectionService
+    + list() : List<CollectionDto>
+    + create(request) : CollectionDto
+    + rename(id, request) : void
+    + delete(id) : void
+  }
+  class RatingController {
+    - service : RatingService
+    + get(id) : RatingDto
+    + submit(id, body) : RatingDto
+    + summaries(ids) : List<RatingSummaryDto>
+  }
+  class UserController {
+    - service : UserService
+    + signUp(request) : UserDto
+    + changePassword(body) : void
+    + deleteAccount(body) : void
+  }
+  class PantryController {
+    - service : UserService
+    + get() : String
+    + save(pantry) : void
+  }
+  class SessionController {
+    - service : SessionService
+    + signIn(body) : UserDto
+    + signOut() : ResponseEntity<Void>
+    + whoAmI() : UserDto
+  }
+  class RestrictionsController {
+    - service : RestrictionsPreferenceService
+    + get() : SavedRestrictionsDto
+    + save(choices) : void
+  }
+}
+
+package service {
+  class RecipeService {
+    - client : SpoonacularClient
+    - favorites : FavoriteRepository
+    + searchByIngredients(ingredients, choices, sort) : List<RecipeSummaryDto>
+    + getRecipe(id) : RecipeDetailDto
+    + getRecipeCost(id, pantry) : RecipeCostDto
+  }
+  class IngredientSuggestionService {
+    - client : SpoonacularClient
+    + suggest(query) : List<IngredientSuggestionDto>
+  }
+  class FavoriteService {
+    - repository : FavoriteRepository
+    - collections : CollectionRepository
+    - recipes : RecipeService
+    + add(userId, recipe) : void
+    + list(userId) : List<FavoriteDto>
+    + remove(userId, id) : void
+    + saveNote(userId, id, note) : void
+    + moveToCollection(userId, id, collectionId) : void
+  }
+  class CollectionService {
+    - repository : CollectionRepository
+    + list(userId) : List<CollectionDto>
+    + create(userId, name) : CollectionDto
+    + rename(userId, id, name) : void
+    + delete(userId, id) : void
+  }
+  class RatingService {
+    - ratings : RatingRepository
+    + submit(userId, recipeId, rating) : RatingDto
+    + get(userId, recipeId) : RatingDto
+    + summaries(recipeIds) : List<RatingSummaryDto>
+  }
+  class UserService {
+    - users : UserRepository
+    - hasher : PasswordHasher
+    + signUp(request) : UserDto
+    + getPantry(userId) : String
+    + updatePantry(userId, pantry) : void
+    + changePassword(userId, current, new) : void
+    + deleteAccount(userId, current) : void
+  }
+  class SessionService {
+    - users : UserRepository
+    - hasher : PasswordHasher
+    + signIn(username, password) : UserDto
+  }
+  class RestrictionsPreferenceService {
+    - repository : UserRepository
+    + get(userId) : SavedRestrictionsDto
+    + save(userId, diet, intolerances) : void
+  }
+  class PasswordHasher {
+    + hash(password) : String
+    + matches(password, hash) : boolean
+  }
+}
+
+package "repository / client" as data {
+  class SpoonacularClient {
+    - apiKey : String
+    + searchByIngredients(...) : List<SpoonacularSearchResult>
+    + getRecipe(id) : SpoonacularRecipeInformation
+    + suggestIngredients(query, number) : List<...>
+    + getPriceBreakdown(id) : SpoonacularPriceBreakdown
+  }
+  class FavoriteRepository {
+    - db : JdbcTemplate
+    + save(userId, recipe, ingredients) : void
+    + findForUser(userId) : List<FavoriteDto>
+    + saveNote(userId, id, note) : int
+    + remove(userId, id) : void
+    + moveToCollection(userId, id, collectionId) : int
+  }
+  class CollectionRepository {
+    - db : JdbcTemplate
+    + findForUser(userId) : List<CollectionDto>
+    + create(userId, name) : CollectionDto
+    + rename(userId, id, name) : int
+    + delete(userId, id) : int
+  }
+  class RatingRepository {
+    - db : JdbcTemplate
+    + upsert(userId, id, rating) : void
+    + aggregateFor(id) : RatingSummaryDto
+    + aggregatesFor(ids) : List<RatingSummaryDto>
+  }
+  class UserRepository {
+    - db : JdbcTemplate
+    + findByUsername(username) : StoredUser
+    + insert(username, email, hash) : StoredUser
+    + updatePantry(userId, pantry) : void
+    + updatePassword(userId, hash) : void
+    + saveRestrictions(userId, diet, intolerances) : void
+    + deleteById(userId) : void
+  }
+}
+
+RecipeController --> RecipeService
+IngredientSuggestionController --> IngredientSuggestionService
+FavoriteController --> FavoriteService
+CollectionController --> CollectionService
+RatingController --> RatingService
+UserController --> UserService
+PantryController --> UserService
+SessionController --> SessionService
+RestrictionsController --> RestrictionsPreferenceService
+
+RecipeService --> SpoonacularClient
+RecipeService --> FavoriteRepository
+IngredientSuggestionService --> SpoonacularClient
+FavoriteService --> FavoriteRepository
+FavoriteService --> CollectionRepository
+FavoriteService -left-> RecipeService
+CollectionService --> CollectionRepository
+RatingService --> RatingRepository
+UserService --> UserRepository
+UserService -right-> PasswordHasher
+SessionService --> UserRepository
+SessionService --> PasswordHasher
+RestrictionsPreferenceService --> UserRepository
+
+note as Scope
+  Simplified to fit one page:
+  - every arrow is 1-to-1: the class holds the other as a private field
+  - parameter types and HttpServletRequest are left out
+  - DTOs appear only as return types; exceptions,
+    helpers and row mappers are not shown
+  Full detail: 3-design-class.puml
+end note
+SpoonacularClient -[hidden]right- Scope
+@enduml
